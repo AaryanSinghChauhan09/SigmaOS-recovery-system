@@ -414,5 +414,4 @@ mod tests {
         // Assert
         assert_eq!(pkgs, vec!["sigma-kernel", "sigma-net"]);
     }
-
 }
