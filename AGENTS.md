@@ -1,5 +1,8 @@
 # AGENTS.md — Component
 
+SigmaOS component: **SigmaOS-recovery-system**.
+
+
 Machine-readable rules for AI agents working in this repository.
 
 ## Build & Test
