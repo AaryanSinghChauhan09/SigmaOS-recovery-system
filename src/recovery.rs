@@ -9,11 +9,26 @@ pub struct RecoveryManager {
     snapshot_dir: PathBuf,
 }
 
+fn fallback_config_dir() -> PathBuf {
+    std::env::var_os("XDG_CONFIG_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
+        .unwrap_or_else(|| PathBuf::from("/tmp/.config"))
+        .join("sigmaos")
+}
+
+fn fallback_data_dir() -> PathBuf {
+    std::env::var_os("XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")))
+        .unwrap_or_else(|| PathBuf::from("/tmp/.local/share"))
+}
+
 impl RecoveryManager {
     pub fn new() -> Result<Self, RecoveryError> {
         let snapshot_dir = directories::ProjectDirs::from("org", "sigmaos", "sigmaos")
             .map(|p| p.data_dir().join("snapshots"))
-            .unwrap_or_else(|| PathBuf::from("~/.local/share/sigmaos/snapshots"));
+            .unwrap_or_else(|| fallback_data_dir().join("sigmaos/snapshots"));
 
         fs::create_dir_all(&snapshot_dir)?;
 
@@ -140,7 +155,7 @@ impl RecoveryManager {
         } else {
             let trash_dir = directories::ProjectDirs::from("org", "sigmaos", "sigmaos")
                 .map(|p| p.data_dir().join("trash"))
-                .unwrap_or_else(|| PathBuf::from("~/.local/share/sigmaos/trash"));
+                .unwrap_or_else(|| fallback_data_dir().join("sigmaos/trash"));
             fs::create_dir_all(&trash_dir)?;
             fs::rename(&snapshot_path, trash_dir.join(&snapshot.id))?;
             log::info!("Moved snapshot {} to trash", snapshot.name);
@@ -174,7 +189,7 @@ impl RecoveryManager {
     fn backup_system_config(&self, snapshot_path: &Path) -> Result<(), RecoveryError> {
         let config_dir = directories::ProjectDirs::from("org", "sigmaos", "sigmaos")
             .map(|p| p.config_dir().to_path_buf())
-            .unwrap_or_else(|| PathBuf::from("~/.config/sigmaos"));
+            .unwrap_or_else(fallback_config_dir);
 
         let backup_dir = snapshot_path.join("config");
         fs::create_dir_all(&backup_dir)?;
@@ -196,7 +211,7 @@ impl RecoveryManager {
     fn backup_user_data(&self, snapshot_path: &Path) -> Result<(), RecoveryError> {
         let user_data_dir = directories::ProjectDirs::from("org", "sigmaos", "sigmaos")
             .map(|p| p.data_dir().to_path_buf())
-            .unwrap_or_else(|| PathBuf::from("~/.local/share/sigmaos"));
+            .unwrap_or_else(fallback_data_dir);
 
         let backup_dir = snapshot_path.join("user-data");
         fs::create_dir_all(&backup_dir)?;
@@ -238,7 +253,7 @@ impl RecoveryManager {
         let config_backup = snapshot_path.join("config");
         let config_dir = directories::ProjectDirs::from("org", "sigmaos", "sigmaos")
             .map(|p| p.config_dir().to_path_buf())
-            .unwrap_or_else(|| PathBuf::from("~/.config/sigmaos"));
+            .unwrap_or_else(fallback_config_dir);
 
         if config_backup.exists() {
             let current_backup = config_dir.join(".backup-before-restore");
@@ -265,7 +280,7 @@ impl RecoveryManager {
         let user_data_backup = snapshot_path.join("user-data");
         let user_data_dir = directories::ProjectDirs::from("org", "sigmaos", "sigmaos")
             .map(|p| p.data_dir().to_path_buf())
-            .unwrap_or_else(|| PathBuf::from("~/.local/share/sigmaos"));
+            .unwrap_or_else(fallback_data_dir);
 
         if user_data_backup.exists() {
             let current_backup = user_data_dir.join(".backup-before-restore");
