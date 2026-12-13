@@ -6,5 +6,6 @@ pub mod restore;
 pub mod snapshot;
 
 pub use error::RecoveryError;
-pub use recovery::RecoveryManager;
+pub use recovery::{generate_snapshot_id, RecoveryManager, RecoveryStatus};
+pub use restore::RestoreManager;
 pub use snapshot::Snapshot;

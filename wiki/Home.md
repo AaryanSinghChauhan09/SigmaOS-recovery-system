@@ -1,18 +1,40 @@
-# SigmaOS-recovery-system
+# SigmaOS Recovery System
 
-SigmaOS system recovery and rollback system
+SigmaOS system recovery and snapshot management component.
 
 ## Overview
 
-`SigmaOS-recovery-system` is a SigmaOS component repository. It follows the fleet-wide
-engineering principles: single responsibility, fail-fast errors, secure
-defaults, AAA-tested code, and SigmaOS identity only.
+`SigmaOS-recovery-system` manages point-in-time snapshots of system configuration and user data. It supports creating, listing, restoring, verifying, deleting, and purging snapshots via a CLI and a Rust library API.
+
+## Quick Start
+
+```bash
+# Create a full snapshot
+sigmaos-recovery snapshot pre-update --include-user-data --include-packages
+
+# List snapshots
+sigmaos-recovery list --json
+
+# Restore
+sigmaos-recovery restore pre-update
+
+# Purge trash
+sigmaos-recovery purge
+```
 
 ## Component Contract
 
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
+See `COMPONENT.toml` for the machine-readable contract (`[cross_references]`, `[capabilities]`, maturity).
+
+## Pages
+
+- [Architecture](Architecture.md)
+- [Development](Development.md)
+- [Changelog](Changelog.md)
+- [STATUS](STATUS.md)
+- [AI Agent Status](AI-AGENT-STATUS.md)
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+- [SigmaOS-config-system](../SigmaOS-config-system) — configuration management
+- [SigmaOS-update-system](../SigmaOS-update-system) — rolling-release update manager

@@ -1,10 +1,11 @@
 use clap::{Parser, Subcommand};
 use sigmaos_recovery_system::{RecoveryError, RecoveryManager};
+use tracing_subscriber::EnvFilter;
 
 #[derive(Parser)]
 #[command(name = "sigmaos-recovery")]
 #[command(about = "SigmaOS system recovery and rollback system")]
-#[command(version = "0.1.0")]
+#[command(version = "0.2.0")]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -31,6 +32,9 @@ enum Commands {
         /// Show detailed information
         #[arg(short, long)]
         detailed: bool,
+        /// Output as JSON
+        #[arg(long)]
+        json: bool,
     },
     /// Restore system from snapshot
     Restore {
@@ -56,11 +60,22 @@ enum Commands {
         /// Show detailed status
         #[arg(short, long)]
         detailed: bool,
+        /// Output as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Purge trashed snapshots
+    Purge {
+        /// List trashed snapshots without deleting
+        #[arg(long)]
+        dry_run: bool,
     },
 }
 
 fn main() -> Result<(), RecoveryError> {
-    env_logger::init();
+    tracing_subscriber::fmt()
+        .with_env_filter(EnvFilter::from_env("SIGMAOS_LOG"))
+        .init();
 
     let cli = Cli::parse();
     let recovery_manager = RecoveryManager::new()?;
@@ -84,9 +99,11 @@ fn main() -> Result<(), RecoveryError> {
             println!("Size: {} bytes", snapshot.size);
             println!("Created: {}", snapshot.created_at);
         }
-        Commands::List { detailed } => {
+        Commands::List { detailed, json } => {
             let snapshots = recovery_manager.list_snapshots()?;
-            if snapshots.is_empty() {
+            if json {
+                println!("{}", serde_json::to_string_pretty(&snapshots)?);
+            } else if snapshots.is_empty() {
                 println!("No snapshots available");
             } else {
                 println!("{} snapshot(s) available:", snapshots.len());
@@ -125,18 +142,37 @@ fn main() -> Result<(), RecoveryError> {
             recovery_manager.delete_snapshot(&snapshot, force)?;
             println!("Snapshot {} deleted", snapshot);
         }
-        Commands::Status { detailed } => {
+        Commands::Status { detailed, json } => {
             let status = recovery_manager.get_status()?;
-            println!("Recovery system status:");
-            println!("  Snapshots: {}", status.snapshot_count);
-            println!("  Total size: {} bytes", status.total_size);
-            println!("  Last snapshot: {}", status.last_snapshot);
+            if json {
+                println!("{}", serde_json::to_string_pretty(&status)?);
+            } else {
+                println!("Recovery system status:");
+                println!("  Snapshots: {}", status.snapshot_count);
+                println!("  Total size: {} bytes", status.total_size);
+                println!("  Last snapshot: {}", status.last_snapshot);
 
-            if detailed {
-                println!("\nSnapshot details:");
-                for snapshot in status.snapshots {
-                    println!("  {} - {}", snapshot.name, snapshot.created_at);
+                if detailed {
+                    println!("\nSnapshot details:");
+                    for snapshot in status.snapshots {
+                        println!("  {} - {}", snapshot.name, snapshot.created_at);
+                    }
                 }
+            }
+        }
+        Commands::Purge { dry_run } => {
+            if dry_run {
+                // List trashed snapshot names and exit
+                let trash = recovery_manager.trash_dir_pub();
+                if trash.exists() {
+                    for entry in std::fs::read_dir(&trash)? {
+                        let entry = entry?;
+                        println!("{}", entry.file_name().to_string_lossy());
+                    }
+                }
+            } else {
+                let n = recovery_manager.purge_trash()?;
+                println!("purged {} snapshots from trash", n);
             }
         }
     }

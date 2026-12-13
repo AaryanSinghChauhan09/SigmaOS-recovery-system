@@ -27,9 +27,11 @@ repo_of() {
 # Extract declared deps from either manifest style.
 deps_list() {
   [ -f "$manifest" ] || return 0
-  # style 1: [dependencies] section entries like `name = "..."` or bare names
+  # style 1: [cross_references] consumes = ["a", "b"]
+  sed -n '/^\[cross_references\]/,/^\[/p' "$manifest" | grep 'consumes' | grep -o '"[^"]*"' | tr -d '"'
+  # style 2: legacy [dependencies] section entries like `name = "..."` or bare names
   sed -n '/^\[dependencies\]/,/^\[/p' "$manifest" | sed -n 's/^[[:space:]]*\([A-Za-z0-9_.-]*\)[[:space:]]*=.*/\1/p'
-  # style 2: depends_on = ["a", "b"] inside [contract]
+  # style 3: depends_on = ["a", "b"] inside [contract]
   sed -n '/depends_on/,/]/p' "$manifest" | grep -o '"[^"]*"' | tr -d '"'
 }
 

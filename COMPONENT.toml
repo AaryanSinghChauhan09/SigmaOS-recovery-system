@@ -1,13 +1,24 @@
 [component]
 name = "sigmaos-recovery-system"
-version = "0.1.0"
+version = "0.2.0"
 description = "SigmaOS system recovery and rollback system"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-recovery-system"
 
-[dependencies]
-sigmaos-config-system = { path = "../SigmaOS-config-system", version = "0.1.0" }
-sigmaos-update-system = { path = "../SigmaOS-update-system", version = "0.1.0" }
+[cross_references]
+consumes = ["SigmaOS-config-system", "SigmaOS-update-system"]
+consumed_by = []
+
+[capabilities]
+snapshot = true
+restore = true
+purge = true
+verify = true
+json_output = true
+
+[maturity]
+level = "beta"
+test_evidence = "22 unit + integration + property tests; cargo clippy -D warnings passes; cargo fmt passes"
 
 [features]
 default = ["compression", "encryption"]
