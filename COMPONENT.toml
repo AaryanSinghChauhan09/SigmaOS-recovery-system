@@ -7,7 +7,7 @@ repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-recovery-system"
 
 [cross_references]
 consumes = ["SigmaOS-config-system", "SigmaOS-update-system"]
-consumed_by = []
+consumed_by = ["SigmaOS-ISO"]
 
 [capabilities]
 snapshot = true
