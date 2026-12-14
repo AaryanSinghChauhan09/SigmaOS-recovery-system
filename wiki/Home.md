@@ -30,6 +30,8 @@ See `COMPONENT.toml` for the machine-readable contract (`[cross_references]`, `[
 
 - [Architecture](Architecture.md)
 - [Development](Development.md)
+- [Snapshot-Format](Snapshot-Format.md)
+- [Restore-Flow](Restore-Flow.md)
 - [Changelog](Changelog.md)
 - [STATUS](STATUS.md)
 - [AI Agent Status](AI-AGENT-STATUS.md)
