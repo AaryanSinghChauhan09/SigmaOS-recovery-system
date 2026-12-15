@@ -552,7 +552,15 @@ mod tests {
     // Task 2.4 — snapshot size unit test
     #[test]
     fn test_create_snapshot_size_nonzero_and_metadata_matches_aaa() {
-        // Arrange
+        // Arrange: seed an XDG config home so the backup has content on
+        // any host (CI runners have no ~/.config/sigmaos).
+        let xdg = TempDir::new().unwrap();
+        let cfg = xdg.path().join("sigmaos");
+        std::fs::create_dir_all(&cfg).unwrap();
+        std::fs::write(cfg.join("settings.conf"), b"seed\n").unwrap();
+        let prev_xdg = std::env::var_os("XDG_CONFIG_HOME");
+        std::env::set_var("XDG_CONFIG_HOME", xdg.path());
+
         let tmp = TempDir::new().unwrap();
         let snap_dir = tmp.path().join("snapshots");
         let mgr = RecoveryManager::with_snapshot_dir(snap_dir.clone()).unwrap();
@@ -561,6 +569,11 @@ mod tests {
         let snap = mgr
             .create_snapshot("test-size", None, false, false)
             .unwrap();
+
+        match prev_xdg {
+            Some(v) => std::env::set_var("XDG_CONFIG_HOME", v),
+            None => std::env::remove_var("XDG_CONFIG_HOME"),
+        }
 
         // Assert size > 0 (metadata.json itself contributes)
         assert!(snap.size > 0, "snapshot size should be > 0");
