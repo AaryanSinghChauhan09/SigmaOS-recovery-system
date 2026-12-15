@@ -81,6 +81,8 @@ jobs:
             target/
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-cargo-
+      - name: Use GNU coreutils for differential tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends --allow-remove-essential coreutils-from-gnu
       - name: Mark mock installer executable
         run: chmod +x tests/mock_pkg_install.sh
       - run: cargo test
