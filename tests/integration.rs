@@ -10,10 +10,24 @@ fn manager_in(tmp: &TempDir) -> RecoveryManager {
 // 8.1 — create_snapshot: size > 0, metadata.json on disk has correct non-zero size
 #[test]
 fn test_create_snapshot_size_nonzero_and_metadata_correct_integration() {
+    // Seed an XDG config home so the snapshot has content on hosts
+    // without ~/.config/sigmaos (e.g. CI runners).
+    let xdg = TempDir::new().unwrap();
+    let cfg = xdg.path().join("sigmaos");
+    fs::create_dir_all(&cfg).unwrap();
+    fs::write(cfg.join("settings.conf"), b"seed\n").unwrap();
+    let prev_xdg = std::env::var_os("XDG_CONFIG_HOME");
+    std::env::set_var("XDG_CONFIG_HOME", xdg.path());
+
     let tmp = TempDir::new().unwrap();
     let mgr = manager_in(&tmp);
 
     let snap = mgr.create_snapshot("int-test", None, false, false).unwrap();
+
+    match prev_xdg {
+        Some(v) => std::env::set_var("XDG_CONFIG_HOME", v),
+        None => std::env::remove_var("XDG_CONFIG_HOME"),
+    }
 
     assert!(snap.size > 0, "size must be > 0");
 
