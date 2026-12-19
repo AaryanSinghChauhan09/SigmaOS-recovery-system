@@ -1,6 +1,6 @@
 ---
 name: sigmaos-recovery-system-maintenance
-description: Maintain SigmaOS-recovery-system (system): SigmaOS system recovery and rollback system
+description: "Maintain SigmaOS-recovery-system (system): SigmaOS system recovery and rollback system"
 ---
 
 # SigmaOS-recovery-system Maintenance & Parity Skill
