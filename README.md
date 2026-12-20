@@ -92,8 +92,8 @@ SIGMA_PKG_INSTALL_BIN=tests/mock_pkg_install.sh cargo test
 
 ## See Also
 
-- [SigmaOS-config-system](../SigmaOS-config-system/README.md) — SigmaOS configuration management
-- [SigmaOS-update-system](../SigmaOS-update-system/README.md) — SigmaOS rolling-release update manager
+- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system) — SigmaOS configuration management
+- [SigmaOS-update-system](https://github.com/AaryanSinghChauhan09/SigmaOS-update-system) — SigmaOS rolling-release update manager
 
 ## License
 
