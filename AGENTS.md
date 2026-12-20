@@ -1,4 +1,4 @@
-# AGENTS.md — Component
+# AGENTS.md — SigmaOS-recovery-system
 
 SigmaOS component: **SigmaOS-recovery-system**.
 
