@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-recovery-system
 - **Description:** SigmaOS system recovery and rollback system
-- **Implementation:** Rust crate — 6 source file(s), ~1025 LOC
+- **Implementation:** Rust — 8 source file(s), ~1265 LOC + 2 shell script(s), ~92 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(readme): fix broken relative See Also links to GitHub URLs (2026-12-20)
+- **Last commit:** docs: fix remaining broken relative links (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
