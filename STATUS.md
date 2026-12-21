@@ -8,8 +8,8 @@
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-recovery-system` · Version `0.1.0` · Kind `-recovery-system` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Test Evidence:** 22 tests green: 12 unit (snapshot create/list/restore/delete/purge/verify/JSON/status), 6 integration (snapshot size, ordering, mock restore, delete-to-trash, purge-trash, verify), 4 property tests at 256 cases each (Snapshot JSON round-trip, parse_package_list no-panic, generate_snapshot_id format, RecoveryStatus JSON round-trip); cargo fmt --all -- --check clean, cargo clippy --all-targets -- -D warnings clean, cargo build --release produces sigmaos-recovery
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `Rust` (`Cargo.toml`)
 - **Codebase Footprint:** 7 source file(s), 729 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: Yes
 - **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)

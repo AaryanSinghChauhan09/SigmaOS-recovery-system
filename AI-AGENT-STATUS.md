@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 8 source file(s), ~1265 LOC + 2 shell script(s), ~92 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
-- **Working tree:** clean
+- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -22,6 +22,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** —
 - **Depends on:** —
+
+## What's next
+
+- **Declared maturity:** `implemented`
+- **Test evidence:** 22 tests green: 12 unit (snapshot create/list/restore/delete/purge/verify/JSON/status), 6 integration (snapshot size, ordering, mock restore, delete-to-trash, purge-trash, verify), 4 property tests at 256 cases each (Snapshot JSON round-trip, parse_package_list no-panic, generate_snapshot_id format, RecoveryStatus JSON round-trip); cargo fmt --all -- --check clean, cargo clippy --all-targets -- -D warnings clean, cargo build --release produces sigmaos-recovery
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
 
