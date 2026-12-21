@@ -38,5 +38,5 @@ See `COMPONENT.toml` for the machine-readable contract (`[cross_references]`, `[
 
 ## See Also
 
-- [SigmaOS-config-system](../SigmaOS-config-system) — configuration management
-- [SigmaOS-update-system](../SigmaOS-update-system) — rolling-release update manager
+- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system) — configuration management
+- [SigmaOS-update-system](https://github.com/AaryanSinghChauhan09/SigmaOS-update-system) — rolling-release update manager
