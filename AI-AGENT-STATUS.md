@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 8 source file(s), ~1265 LOC + 2 shell script(s), ~92 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: fix remaining broken relative links (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
