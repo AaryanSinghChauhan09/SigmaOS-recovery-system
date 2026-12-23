@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-recovery-system
-- **Description:** SigmaOS system recovery and rollback system
+- **Description:** System recovery and rollback system
 - **Implementation:** Rust — 8 source file(s), ~1265 LOC + 2 shell script(s), ~92 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: sync component contract provides and agent status (2026-12-22)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** chore(manifest): backfill language field (2026-12-23)
+- **Working tree:** clean
 
 ## Connection status
 

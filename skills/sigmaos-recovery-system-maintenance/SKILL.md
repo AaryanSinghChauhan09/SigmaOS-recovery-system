@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-recovery-system` code, tests, manifes
 |-------|-------|
 | **Name** | `SigmaOS-recovery-system` |
 | **Kebab** | `recovery-system` |
-| **Description** | SigmaOS system recovery and rollback system |
+| **Description** | System recovery and rollback system |
 | **Version** | 0.2.0 |
 | **Kind** | component |
 | **Category** | Utilities |

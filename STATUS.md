@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS system recovery and rollback system
+- **Description:** System recovery and rollback system
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-recovery-system` · Version `0.1.0` · Kind `-recovery-system` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
