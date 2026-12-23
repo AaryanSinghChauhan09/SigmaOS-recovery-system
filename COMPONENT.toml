@@ -26,7 +26,7 @@ provides = ["sigmaos-recovery", "sigmaos-recovery-system"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
 test_evidence = "22 tests green: 12 unit (snapshot create/list/restore/delete/purge/verify/JSON/status), 6 integration (snapshot size, ordering, mock restore, delete-to-trash, purge-trash, verify), 4 property tests at 256 cases each (Snapshot JSON round-trip, parse_package_list no-panic, generate_snapshot_id format, RecoveryStatus JSON round-trip); cargo fmt --all -- --check clean, cargo clippy --all-targets -- -D warnings clean, cargo build --release produces sigmaos-recovery"
 
 [features]
