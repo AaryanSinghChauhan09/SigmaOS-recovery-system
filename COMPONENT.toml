@@ -2,6 +2,7 @@
 name = "SigmaOS-recovery-system"
 version = "0.2.0"
 description = "SigmaOS system recovery and rollback system"
+language = "rust"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-recovery-system"
 
