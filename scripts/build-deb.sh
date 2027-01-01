@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: SigmaOS system recovery and rollback system
- SigmaOS system recovery and rollback system
+ SigmaOS component: SigmaOS system recovery and rollback system
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
