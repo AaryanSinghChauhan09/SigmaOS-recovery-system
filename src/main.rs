@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use clap::{Parser, Subcommand};
 use sigmaos_recovery_system::{RecoveryError, RecoveryManager};
 use tracing_subscriber::EnvFilter;
