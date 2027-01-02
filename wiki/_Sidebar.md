@@ -5,6 +5,7 @@
 - [Architecture](Architecture.md) — Architecture
 - [Changelog](Changelog.md) — Changelog
 - [Development](Development.md) — Development
+- [Development-Plan](Development-Plan.md) — SigmaOS-recovery-system — Development Plan
 - [recovery-system_Wiki](recovery-system_Wiki.md) — SigmaOS-recovery-system Component Wiki
 - [Restore-Flow](Restore-Flow.md) — Restore Flow
 - [Snapshot-Format](Snapshot-Format.md) — Snapshot Format
